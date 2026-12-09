@@ -103,7 +103,7 @@ class PhraseApp implements LoggerAwareInterface
      * @param EventDispatcherInterface $eventDispatcher
      * @param FileMergerInterface      $fileMerger
      */
-    public function __construct(PhraseAppClient $client, TranslationReader $translationReader, TranslationWriter $translationWriter, array $config, LoggerInterface $logger = null, EventDispatcherInterface $eventDispatcher, FileMergerInterface $fileMerger)
+    public function __construct(PhraseAppClient $client, TranslationReader $translationReader, TranslationWriter $translationWriter, array $config, ?LoggerInterface $logger, EventDispatcherInterface $eventDispatcher, FileMergerInterface $fileMerger)
     {
         $this->client            = $client;
         $this->translationReader = $translationReader;
@@ -128,9 +128,9 @@ class PhraseApp implements LoggerAwareInterface
      *
      * @param LoggerInterface $logger
      *
-     * @return null
+     * @return void
      */
-    public function setLogger(LoggerInterface $logger)
+    public function setLogger(LoggerInterface $logger): void
     {
         $this->logger = $logger;
     }
@@ -276,7 +276,8 @@ class PhraseApp implements LoggerAwareInterface
 
         $this->logger->notice('Writing translation file for locale "{locale}".', ['locale' => $targetLocale]);
 
-        if (false === $this->backup) {
+        // Symfony 5 removed TranslationWriter::disableBackup() together with the backup files it disabled.
+        if (false === $this->backup && method_exists($this->translationWriter, 'disableBackup')) {
             $this->translationWriter->disableBackup();
         }
 
