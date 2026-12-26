@@ -25,7 +25,7 @@ class PhraseAppExtension extends Extension
         $container->setParameter('phrase_app.token', $config['token']);
         $container->setParameter('phrase_app.config', $config);
 
-        $loader = new Loader\XmlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
-        $loader->load('phraseapp-services.xml');
+        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
+        $loader->load('phraseapp-services.yml');
     }
 }
