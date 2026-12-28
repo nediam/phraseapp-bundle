@@ -1,0 +1,28 @@
+services:
+    phrase_app.client:
+        class: nediam\PhraseApp\PhraseAppClient
+        public: false
+        arguments:
+            - '%phrase_app.token%'
+
+    nediam_phrase_app.command.phrase_app_update_command:
+        class: nediam\PhraseAppBundle\Command\PhraseAppUpdateCommand
+        calls:
+            - [ setPhraseAppService, [ '@phrase_app.service' ] ]
+        tags:
+            - { name: console.command }
+
+    phrase_app.service:
+        class: nediam\PhraseAppBundle\Service\PhraseApp
+        arguments:
+            - '@phrase_app.client'
+            - '@translation.reader'
+            - '@translation.writer'
+            - '%phrase_app.config%'
+            - '@?logger'
+            - '@event_dispatcher'
+            - '@phrase_app.file_merger'
+
+    phrase_app.file_merger:
+        class: nediam\PhraseAppBundle\Service\FileMerger
+        lazy: true
